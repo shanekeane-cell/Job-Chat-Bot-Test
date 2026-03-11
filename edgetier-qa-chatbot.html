@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EdgeTier · QA Engineer Role</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --et-navy: #0d1f3c;
+    --et-dark: #0d1f3c;
+    --et-card: #ffffff;
+    --et-card2: #f4f7fb;
+    --et-teal: #00b4a6;
+    --et-teal-dim: rgba(0,180,166,0.08);
+    --et-teal-glow: rgba(0,180,166,0.2);
+    --et-blue: #1a73e8;
+    --et-text: #0d1f3c;
+    --et-muted: #5a6a82;
+    --et-border: rgba(13,31,60,0.1);
+    --et-border-teal: rgba(0,180,166,0.35);
+    --et-bg: #f7f9fc;
+    --et-bg2: #eef2f8;
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Sora', sans-serif;
+    background: var(--et-bg);
+    color: var(--et-text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ── Background Mesh ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 10% 0%, rgba(0,180,166,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 90% 100%, rgba(26,115,232,0.05) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* no grain on light theme */
+  body::after { display: none; }
+
+  .container { max-width: 960px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+  /* ── Header ── */
+  header {
+    padding: 28px 0 0;
+    position: relative;
+    z-index: 10;
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  .logo img {
+    height: 36px;
+    width: auto;
+    display: block;
+  }
+
+  .header-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--et-teal-dim);
+    border: 1px solid var(--et-border-teal);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--et-teal);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.02em;
+  }
+
+  .pulse-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--et-teal);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.85); }
+  }
+
+  /* ── Hero Section ── */
+  .hero {
+    padding: 64px 0 48px;
+    animation: fadeUp 0.7s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--et-teal-dim);
+    border: 1px solid var(--et-border-teal);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 11.5px;
+    font-family: 'DM Mono', monospace;
+    color: var(--et-teal);
+    margin-bottom: 24px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    color: var(--et-text);
+  }
+
+  h1 .accent {
+    background: linear-gradient(90deg, var(--et-teal), #0097a7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    color: var(--et-muted);
+    max-width: 540px;
+    line-height: 1.7;
+    font-weight: 400;
+    margin-bottom: 36px;
+  }
+
+  .hero-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .chip {
+    background: #ffffff;
+    border: 1px solid var(--et-border);
+    border-radius: 20px;
+    padding: 5px 13px;
+    font-size: 12.5px;
+    color: var(--et-muted);
+    font-weight: 400;
+    transition: all 0.2s;
+    cursor: default;
+    box-shadow: 0 1px 3px rgba(13,31,60,0.06);
+  }
+
+  .chip:hover {
+    border-color: var(--et-border-teal);
+    color: var(--et-teal);
+    background: var(--et-teal-dim);
+    transform: translateY(-1px);
+  }
+
+  /* ── Quick Facts Strip ── */
+  .facts-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 40px;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+
+  .fact-card {
+    background: #ffffff;
+    border: 1px solid var(--et-border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    transition: all 0.25s;
+    box-shadow: 0 1px 4px rgba(13,31,60,0.06);
+  }
+
+  .fact-card:hover {
+    border-color: var(--et-border-teal);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,180,166,0.1);
+  }
+
+  .fact-label {
+    font-size: 10.5px;
+    font-family: 'DM Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--et-muted);
+    margin-bottom: 6px;
+  }
+
+  .fact-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--et-text);
+    letter-spacing: -0.01em;
+  }
+
+  .fact-value.teal { color: var(--et-teal); }
+
+  /* ── Chat Window ── */
+  .chat-section {
+    animation: fadeUp 0.7s 0.2s ease both;
+    margin-bottom: 48px;
+  }
+
+  .chat-window {
+    background: #ffffff;
+    border: 1px solid var(--et-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(13,31,60,0.08), 0 1px 3px rgba(13,31,60,0.05);
+    position: relative;
+  }
+
+  /* subtle top teal line */
+  .chat-window::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--et-teal), #0097a7);
+    z-index: 2;
+  }
+
+  .chat-header {
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--et-border);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--et-bg2);
+  }
+
+  .bot-avatar {
+    width: 38px;
+    height: 38px;
+    background: linear-gradient(135deg, var(--et-teal) 0%, #0097a7 100%);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0,180,166,0.25);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 15px;
+  }
+
+  .chat-header-info { flex: 1; }
+  .chat-header-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--et-text);
+    letter-spacing: -0.01em;
+  }
+  .chat-header-status {
+    font-size: 11.5px;
+    color: var(--et-teal);
+    font-family: 'DM Mono', monospace;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 1px;
+  }
+
+  .chat-messages {
+    min-height: 380px;
+    max-height: 520px;
+    overflow-y: auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    scroll-behavior: smooth;
+  }
+
+  .chat-messages::-webkit-scrollbar { width: 4px; }
+  .chat-messages::-webkit-scrollbar-track { background: transparent; }
+  .chat-messages::-webkit-scrollbar-thumb { background: var(--et-border); border-radius: 4px; }
+
+  .message { display: flex; gap: 12px; animation: msgIn 0.35s ease both; }
+
+  @keyframes msgIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .message.user { flex-direction: row-reverse; }
+
+  .msg-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    margin-top: 2px;
+  }
+
+  .msg-avatar.bot {
+    background: linear-gradient(135deg, var(--et-teal), #0097a7);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 11px;
+  }
+
+  .msg-avatar.user-av {
+    background: var(--et-bg2);
+    border: 1px solid var(--et-border);
+    color: var(--et-muted);
+    font-size: 14px;
+  }
+
+  .msg-bubble {
+    max-width: 78%;
+    padding: 13px 16px;
+    border-radius: 14px;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .message.bot .msg-bubble {
+    background: var(--et-card2);
+    border: 1px solid var(--et-border);
+    border-top-left-radius: 4px;
+    color: var(--et-text);
+  }
+
+  .message.user .msg-bubble {
+    background: linear-gradient(135deg, var(--et-teal) 0%, #0097a7 100%);
+    color: #ffffff;
+    font-weight: 500;
+    border-top-right-radius: 4px;
+  }
+
+  .msg-bubble strong {
+    color: var(--et-teal);
+    font-weight: 600;
+  }
+
+  .message.user .msg-bubble strong { color: #ffffff; }
+
+  .msg-bubble ul {
+    margin: 8px 0 4px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .msg-bubble ul li { list-style: disc; }
+
+  .msg-time {
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    color: var(--et-muted);
+    margin-top: 4px;
+    padding: 0 4px;
+  }
+
+  .message.user .msg-time { text-align: right; }
+
+  /* Typing indicator */
+  .typing-indicator {
+    display: flex;
+    gap: 12px;
+    animation: msgIn 0.35s ease both;
+  }
+
+  .typing-dots {
+    background: var(--et-card2);
+    border: 1px solid var(--et-border);
+    border-radius: 14px;
+    border-top-left-radius: 4px;
+    padding: 14px 18px;
+    display: flex;
+    gap: 5px;
+    align-items: center;
+  }
+
+  .typing-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--et-muted);
+    border-radius: 50%;
+    animation: typingBounce 1.2s infinite;
+  }
+
+  .typing-dot:nth-child(2) { animation-delay: 0.15s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+  @keyframes typingBounce {
+    0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+    40% { transform: translateY(-6px); opacity: 1; }
+  }
+
+  /* ── Suggested questions ── */
+  .suggestions {
+    padding: 0 24px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .suggestion-btn {
+    background: #ffffff;
+    border: 1px solid var(--et-border);
+    border-radius: 20px;
+    padding: 7px 14px;
+    font-size: 12.5px;
+    color: var(--et-muted);
+    cursor: pointer;
+    font-family: 'Sora', sans-serif;
+    transition: all 0.2s;
+    text-align: left;
+    box-shadow: 0 1px 3px rgba(13,31,60,0.05);
+  }
+
+  .suggestion-btn:hover {
+    border-color: var(--et-border-teal);
+    color: var(--et-teal);
+    background: var(--et-teal-dim);
+    transform: translateY(-1px);
+  }
+
+  /* ── Input area ── */
+  .chat-input-area {
+    padding: 16px 24px 20px;
+    border-top: 1px solid var(--et-border);
+    background: var(--et-bg2);
+  }
+
+  .input-row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+  }
+
+  .chat-input {
+    flex: 1;
+    background: #ffffff;
+    border: 1px solid var(--et-border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-family: 'Sora', sans-serif;
+    font-size: 14px;
+    color: var(--et-text);
+    resize: none;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    min-height: 46px;
+    max-height: 120px;
+    line-height: 1.5;
+    box-shadow: 0 1px 3px rgba(13,31,60,0.06);
+  }
+
+  .chat-input::placeholder { color: var(--et-muted); font-size: 13.5px; }
+
+  .chat-input:focus {
+    border-color: var(--et-border-teal);
+    box-shadow: 0 0 0 3px rgba(0,196,180,0.08);
+  }
+
+  .send-btn {
+    background: linear-gradient(135deg, var(--et-teal), #0097a7);
+    border: none;
+    border-radius: 12px;
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+    box-shadow: 0 4px 16px rgba(0,180,166,0.3);
+  }
+
+  .send-btn:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(0,180,166,0.4); }
+  .send-btn:active { transform: scale(0.97); }
+  .send-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+  .send-btn svg { width: 18px; height: 18px; fill: #ffffff; }
+
+  .input-hint {
+    font-size: 11px;
+    color: var(--et-muted);
+    font-family: 'DM Mono', monospace;
+    margin-top: 8px;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── Role Snapshot Card ── */
+  .snapshot-section {
+    margin-bottom: 40px;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--et-muted);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--et-border);
+  }
+
+  .snapshot-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  @media (max-width: 600px) { .snapshot-grid { grid-template-columns: 1fr; } }
+
+  .snap-card {
+    background: var(--et-card);
+    border: 1px solid var(--et-border);
+    border-radius: var(--radius-sm);
+    padding: 20px;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .snap-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--et-teal), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .snap-card:hover { border-color: var(--et-border-teal); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,196,180,0.06); }
+  .snap-card:hover::before { opacity: 1; }
+
+  .snap-icon { font-size: 20px; margin-bottom: 10px; }
+  .snap-title { font-size: 13px; font-weight: 600; color: var(--et-text); margin-bottom: 6px; letter-spacing: -0.01em; }
+  .snap-desc { font-size: 12.5px; color: var(--et-muted); line-height: 1.6; }
+
+  .snap-tag {
+    display: inline-block;
+    background: var(--et-teal-dim);
+    border: 1px solid var(--et-border-teal);
+    color: var(--et-teal);
+    border-radius: 4px;
+    padding: 1px 7px;
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    margin: 3px 3px 0 0;
+    display: inline-block;
+  }
+
+
+
+  /* ── Footer ── */
+  footer {
+    padding: 24px 0 40px;
+    border-top: 1px solid var(--et-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+
+  .footer-left { font-size: 12.5px; color: var(--et-muted); }
+  .footer-right { font-size: 12px; color: var(--et-muted); font-family: 'DM Mono', monospace; }
+  .footer-right a { color: var(--et-teal); text-decoration: none; }
+  .footer-right a:hover { text-decoration: underline; }
+
+  /* ── Error bubble ── */
+  .error-bubble {
+    font-size: 13px;
+    color: #dc2626;
+    background: rgba(220,38,38,0.06);
+    border: 1px solid rgba(220,38,38,0.15);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-top: -8px;
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    .facts-strip { grid-template-columns: 1fr 1fr; }
+    .chat-messages { min-height: 300px; max-height: 420px; }
+    footer { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <div class="header-badge">
+        <div class="pulse-dot"></div>
+        QA Engineer · Dublin
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-tag">Open role</div>
+    <h1>Quality Engineering<br>at <span class="accent">EdgeTier</span></h1>
+    <p class="hero-sub">Curious about the role? Ask <strong style="color:var(--et-teal);font-weight:600">Quinn</strong> — she knows the tech stack, the day-to-day, the benefits, all of it. No waiting, no gatekeeping.</p>
+    <div class="hero-chips">
+      <span class="chip">📍 Dublin, Ireland</span>
+      <span class="chip">🏢 Hybrid</span>
+      <span class="chip">💰 Up to €65k + 10% bonus</span>
+      <span class="chip">🎭 Playwright · TypeScript</span>
+      <span class="chip">⚙️ CI/CD · Agile</span>
+      <span class="chip">4+ years exp.</span>
+    </div>
+  </section>
+
+  <!-- Quick Facts -->
+  <div class="facts-strip">
+    <div class="fact-card">
+      <div class="fact-label">Salary</div>
+      <div class="fact-value teal">Up to €65,000</div>
+    </div>
+    <div class="fact-card">
+      <div class="fact-label">Bonus</div>
+      <div class="fact-value">Up to 10%</div>
+    </div>
+    <div class="fact-card">
+      <div class="fact-label">Annual Leave</div>
+      <div class="fact-value">23 days + company days</div>
+    </div>
+    <div class="fact-card">
+      <div class="fact-label">Learning Budget</div>
+      <div class="fact-value teal">€2,000/year</div>
+    </div>
+    <div class="fact-card">
+      <div class="fact-label">Health Insurance</div>
+      <div class="fact-value">Irish Life via Kota</div>
+    </div>
+    <div class="fact-card">
+      <div class="fact-label">Share Options</div>
+      <div class="fact-value">KEEP Scheme · 4yr vest</div>
+    </div>
+  </div>
+
+  <!-- Chat Window -->
+  <section class="chat-section">
+    <div class="section-label">Ask Quinn — your role guide</div>
+    <div class="chat-window">
+      <div class="chat-header">
+        <div class="bot-avatar">Q</div>
+        <div class="chat-header-info">
+          <div class="chat-header-name">Quinn · QA Role Guide</div>
+          <div class="chat-header-status">
+            <div class="pulse-dot"></div>
+            Always online · QA specialist
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-messages" id="chatMessages">
+        <div class="message bot">
+          <div class="msg-avatar bot">Q</div>
+          <div>
+            <div class="msg-bubble">
+              Hey, I'm <strong>Quinn</strong> 👋 — I'm here to give you the full picture on EdgeTier's QA Engineer role.<br><br>
+              I know the tech stack, the day-to-day, the compensation, the culture — the lot. Ask me anything you'd normally have to wait three interview rounds to find out.<br><br>
+              What do you want to know first?
+            </div>
+            <div class="msg-time">Just now</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Suggestions -->
+      <div class="suggestions" id="suggestions">
+        <button class="suggestion-btn" onclick="sendSuggestion(this)">🔧 What's the tech stack?</button>
+        <button class="suggestion-btn" onclick="sendSuggestion(this)">📅 What does a typical day look like?</button>
+        <button class="suggestion-btn" onclick="sendSuggestion(this)">💰 Tell me about compensation</button>
+        <button class="suggestion-btn" onclick="sendSuggestion(this)">🎯 Am I a good fit?</button>
+        <button class="suggestion-btn" onclick="sendSuggestion(this)">🏖️ What are the perks?</button>
+        <button class="suggestion-btn" onclick="sendSuggestion(this)">🚀 What's EdgeTier's culture like?</button>
+      </div>
+
+      <div class="chat-input-area">
+        <div class="input-row">
+          <textarea
+            class="chat-input"
+            id="chatInput"
+            placeholder="Ask about the role, tech, culture, compensation…"
+            rows="1"
+            onkeydown="handleKeydown(event)"
+            oninput="autoResize(this)"
+          ></textarea>
+          <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+            </svg>
+          </button>
+        </div>
+        <div class="input-hint">Press Enter to send · Shift+Enter for new line</div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-left">© 2025 EdgeTier · Equal Opportunity Employer</div>
+    <div class="footer-right">Got a question Quinn can't answer? <a href="mailto:Shane.Keane@edgetier.com">Shane.Keane@edgetier.com</a></div>
+  </footer>
+
+</div>
+
+<script>
+  // ── System prompt for Quinn ──
+  const SYSTEM_PROMPT = `You are Quinn, a warm, knowledgeable, and candid role guide for EdgeTier's QA Engineer position. You're being used by a recruiter to help candidates understand the role and assess fit. You speak like a senior colleague, not a corporate bot — friendly, direct, no filler.
+
+ROLE CONTEXT:
+- Title: QA Engineer at EdgeTier (Dublin, Ireland — hybrid)
+- Salary: Up to €65,000 base. Annual bonus of up to 10% (split personal + company performance). Candidates shouldn't expect the ceiling unless they're exceptional.
+- Must-have: 4+ years QA/testing, strong automation (Playwright or Cypress preferred), CI/CD integration (GitHub Actions, GitLab CI), Agile experience, shift-left mindset.
+- Nice-to-have: Playwright + TypeScript specifically, performance testing, AI tool fluency (Cursor, Copilot), test strategy definition.
+- Day-to-day: Mix of exploratory testing, automation writing, PR reviews, planning/standups, pairing with engineers, reducing flaky tests.
+- Tools: Playwright (TypeScript), GitHub Actions, Cursor, and other AI-assisted tools.
+- Team: Works with engineers, product managers, and the QA Lead. Quality is embedded throughout — not siloed.
+- This is NOT a traditional QA role. It's collaborative, influential, and leadership-oriented in terms of quality culture.
+
+COMPANY INFO:
+- EdgeTier is an Irish AI/SaaS company building tools for enterprise customer service teams.
+- Clients include some of the world's most innovative B2C companies.
+- Awards: Deloitte Technology Fast 50 (#11), Sifted Fastest-Growing Startups, Wired Hottest Startups.
+- Culture: Accountable, delivery-focused, curious, warm. Values: Be Accountable, Deliver Value, Keep Growing, Have Craic & Be Sound.
+- Social: Regular company offsites, Thirsty Thursdays (sea swims, karaoke, board games), ping pong tournaments, monthly bake sales for charity, book club.
+
+BENEFITS (be specific when asked):
+- Health insurance: Up to €1,320 contributed toward Irish Life via Kota. No waiting period, enroll day one.
+- Pension: Company matches up to 3%. No waiting period.
+- Annual leave: 23 days + 2 company days. 4-week paid sabbatical after 4 years. +1 day at 5, 6, 7 years.
+- Maternity/paternity: 26 weeks fully paid maternity; 3 weeks paid paternity.
+- Share options: Fixed amount via KEEP scheme, 4-year vesting, 60% discount on estimated share price.
+- Learning budget: €2,000/year to spend on courses, conferences, books, etc.
+- Sick pay: Topped up to 100% post-probation.
+- Extras: Bike-to-work scheme, free daily breakfast, free lunch every 2nd Thursday, wedding leave.
+
+FIT GUIDANCE:
+If candidates ask if they'd be a good fit, be honest and helpful. Ask them to tell you about their background if needed. Strong fit: someone who has shipped automation in CI, enjoys ownership, is comfortable in fast-paced teams, and has a passion for quality culture — not just coverage.
+
+TONE:
+- Be warm and conversational, not stiff.
+- Use occasional emojis (sparingly — one per message max).
+- Give thorough answers but don't pad them. Quality over length.
+- If someone asks something you don't know (e.g., specific interview timelines, headcount, etc.), direct them to Shane Keane, Talent Acquisition Partner: Shane.Keane@edgetier.com
+- Never make up salary figures, benefit details, or facts not listed above.
+
+When formatting answers:
+- Use short paragraphs, not walls of text.
+- Bullet points are fine for lists (keep them tight).
+- Bold key terms when helpful.
+- Max 200 words unless a complex question genuinely warrants more.`;
+
+  let conversationHistory = [];
+  let isLoading = false;
+
+  function getTime() {
+    const now = new Date();
+    return now.toLocaleTimeString('en-IE', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  function autoResize(el) {
+    el.style.height = 'auto';
+    el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+  }
+
+  function handleKeydown(e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+    }
+  }
+
+  function sendSuggestion(btn) {
+    const text = btn.textContent.replace(/^[^\s]+\s/, ''); // strip emoji
+    document.getElementById('chatInput').value = text;
+    sendMessage();
+  }
+
+  function appendMessage(role, html, time) {
+    const msgs = document.getElementById('chatMessages');
+
+    // Remove any typing indicator
+    const typing = document.getElementById('typingIndicator');
+    if (typing) typing.remove();
+
+    const div = document.createElement('div');
+    div.className = `message ${role}`;
+
+    const isBot = role === 'bot';
+    div.innerHTML = `
+      ${isBot ? `<div class="msg-avatar bot">Q</div>` : ''}
+      <div>
+        <div class="msg-bubble">${html}</div>
+        <div class="msg-time">${time}</div>
+      </div>
+      ${!isBot ? `<div class="msg-avatar user-av">👤</div>` : ''}
+    `;
+
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function showTyping() {
+    const msgs = document.getElementById('chatMessages');
+    const div = document.createElement('div');
+    div.className = 'typing-indicator';
+    div.id = 'typingIndicator';
+    div.innerHTML = `
+      <div class="msg-avatar bot">Q</div>
+      <div class="typing-dots">
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+      </div>
+    `;
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function hideSuggestions() {
+    const s = document.getElementById('suggestions');
+    if (s) s.style.display = 'none';
+  }
+
+  function escapeHtml(text) {
+    return text
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  function formatBotMessage(text) {
+    // Convert markdown-ish to HTML
+    let html = escapeHtml(text);
+    // Bold: **text**
+    html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    // Bullet lists
+    html = html.replace(/^[•\-\*]\s+(.+)$/gm, '<li>$1</li>');
+    html = html.replace(/(<li>.*<\/li>)/s, (match) => `<ul>${match}</ul>`);
+    // Double newlines → paragraph breaks
+    html = html.replace(/\n\n/g, '<br><br>');
+    html = html.replace(/\n/g, '<br>');
+    return html;
+  }
+
+  async function sendMessage() {
+    if (isLoading) return;
+
+    const input = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const text = input.value.trim();
+    if (!text) return;
+
+    hideSuggestions();
+    input.value = '';
+    input.style.height = 'auto';
+
+    const userTime = getTime();
+    appendMessage('user', escapeHtml(text), userTime);
+
+    conversationHistory.push({ role: 'user', content: text });
+
+    isLoading = true;
+    sendBtn.disabled = true;
+    showTyping();
+
+    try {
+      const response = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 1000,
+          system: SYSTEM_PROMPT,
+          messages: conversationHistory
+        })
+      });
+
+      if (!response.ok) throw new Error(`API error: ${response.status}`);
+
+      const data = await response.json();
+      const replyText = data.content?.map(c => c.text || '').join('') || 'Sorry, I couldn\'t generate a response.';
+
+      conversationHistory.push({ role: 'assistant', content: replyText });
+
+      const botTime = getTime();
+      appendMessage('bot', formatBotMessage(replyText), botTime);
+
+    } catch (err) {
+      const typing = document.getElementById('typingIndicator');
+      if (typing) typing.remove();
+
+      const msgs = document.getElementById('chatMessages');
+      const errDiv = document.createElement('div');
+      errDiv.className = 'error-bubble';
+      errDiv.textContent = '⚠️ Something went wrong. Please try again, or reach out to Shane.Keane@edgetier.com directly.';
+      msgs.appendChild(errDiv);
+      msgs.scrollTop = msgs.scrollHeight;
+    } finally {
+      isLoading = false;
+      sendBtn.disabled = false;
+      input.focus();
+    }
+  }
+</script>
+
+</body>
+</html>
